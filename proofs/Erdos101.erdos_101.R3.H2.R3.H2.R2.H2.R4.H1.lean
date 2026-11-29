@@ -52,13 +52,16 @@ theorem OMA.solution : OMA.R_Erdos101_erdos_101_R3_H2_R3_H2_R2_H2_R4.H1 := by
   have hcoe (v : ℝ²) : e v = f v := rfl
   constructor
   · intro hxy
-    have hdiff : (p 0 - q 0) + a * (p 1 - q 1) = 0 := by
-      have := congrArg (fun v : ℝ² => v 0) hxy
-      rw [hcoe, hcoe] at this
-      simp [f] at this
-      linarith
+    have hfx : (f p) 0 = (f q) 0 := by
+      rw [hcoe p, hcoe q] at hxy
+      exact hxy
+    have hsum : p 0 + a * p 1 = q 0 + a * q 1 := by simpa [f] using hfx
+    have hdiff : (p 0 - q 0) + a * (p 1 - q 1) = 0 := by linarith
     by_cases hy : p 1 = q 1
-    · have h0 : p 0 = q 0 := by linarith
+    · have h0 : p 0 = q 0 := by
+        have hz : p 1 - q 1 = 0 := sub_eq_zero.mpr hy
+        rw [hz, mul_zero, add_zero] at hdiff
+        exact sub_eq_zero.mp hdiff
       apply hpq
       ext i
       fin_cases i
@@ -69,17 +72,20 @@ theorem OMA.solution : OMA.R_Erdos101_erdos_101_R3_H2_R3_H2_R2_H2_R4.H1 := by
         linarith
       have hmem : (p, q) ∈ pairs := mem_filter.mpr ⟨mem_product.mpr ⟨hp, hq⟩, hpq⟩
       have : slopeA (p, q) = a := by
-        rw [show slopeA (p, q) = (q 0 - p 0) / (p 1 - q 1) by rw [if_neg hy]]
+        simp only [slopeA, if_neg hy]
         exact haeq.symm
       exact ha (this ▸ mem_image_of_mem slopeA hmem)
   · intro hxy
-    have hdiff : b * (p 0 - q 0) + (p 1 - q 1) = 0 := by
-      have := congrArg (fun v : ℝ² => v 1) hxy
-      rw [hcoe, hcoe] at this
-      simp [f] at this
-      linarith
+    have hfy : (f p) 1 = (f q) 1 := by
+      rw [hcoe p, hcoe q] at hxy
+      exact hxy
+    have hsum : b * p 0 + p 1 = b * q 0 + q 1 := by simpa [f] using hfy
+    have hdiff : b * (p 0 - q 0) + (p 1 - q 1) = 0 := by linarith
     by_cases hx : p 0 = q 0
-    · have h1 : p 1 = q 1 := by linarith
+    · have h1 : p 1 = q 1 := by
+        have hz : p 0 - q 0 = 0 := sub_eq_zero.mpr hx
+        rw [hz, mul_zero, zero_add] at hdiff
+        exact sub_eq_zero.mp hdiff
       apply hpq
       ext i
       fin_cases i
@@ -90,13 +96,11 @@ theorem OMA.solution : OMA.R_Erdos101_erdos_101_R3_H2_R3_H2_R2_H2_R4.H1 := by
         linarith
       have hmem : (p, q) ∈ pairs := mem_filter.mpr ⟨mem_product.mpr ⟨hp, hq⟩, hpq⟩
       have : slopeB (p, q) = b := by
-        rw [show slopeB (p, q) = (q 1 - p 1) / (p 0 - q 0) by rw [if_neg hx]]
+        simp only [slopeB, if_neg hx]
         exact hbeq.symm
       have hb0 : b ∈ badB0 := this ▸ mem_image_of_mem slopeB hmem
       apply hb
       by_cases ha0 : a = 0
       · simpa [badB, ha0] using hb0
       · rw [show badB = insert (a⁻¹) badB0 from if_neg ha0]
-        exact mem_insert_of_mem (a⁻¹) hb0
-
--- recheck
+        exact mem_insert_of_mem hb0
