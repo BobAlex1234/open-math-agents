@@ -18,3 +18,4 @@ theorem OMA.solution : OMA.R_Erdos142_erdos_142_variants_lower_R1_H2_R1_H1_R1_H2
     obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hb'.1
     exact ⟨i, Finset.mem_filter.mpr ⟨hi, hb'.2⟩, rfl⟩
 
+-- recheck
