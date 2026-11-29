@@ -62,8 +62,9 @@ theorem OMA.solution : OMA.R_Erdos396_erdos_396_R2_H2_R3_H2_R4_H2_R41.H2 := by
           have hmoda : (c % m) % p = c % p := by
             have hcm : c = c % m + m * (c / m) := (Nat.mod_add_div c m).symm
             calc
-              (c % m) % p = (c % m + m * (c / m)) % p := by
-                rw [Nat.add_mul_mod_self_left, Nat.mod_mod]
+              (c % m) % p = (c % m + p * ((m / p) * (c / m))) % p := by
+                rw [← Nat.add_mul_mod_self_left (c % m) p ((m / p) * (c / m))]
+              _ = (c % m + m * (c / m)) % p := by rw [hsplit, Nat.mul_assoc]
               _ = c % p := by rw [← hcm]
           have ha_mod : (c % m) % p = i := by rw [hmoda, hmodi]
           have ha_digits : ∀ r ∈ Finset.range R, 2 * (((c % m) / p ^ (r + 1)) % p) < p := by
@@ -80,11 +81,6 @@ theorem OMA.solution : OMA.R_Erdos396_erdos_396_R2_H2_R3_H2_R4_H2_R41.H2 := by
             have hpdvd : p ∣ m / p ^ (r + 1) := by
               rw [Nat.pow_div hr1 hp0]
               exact Nat.dvd_pow_self p (by omega : (R + 1) - (r + 1) ≠ 0)
-            have hmodd : (c / p ^ (r + 1)) % p = ((c % m) / p ^ (r + 1)) % p := by
-              rw [hdiv, Nat.add_comm, Nat.add_mul_mod_self_left]
-              · rfl
-              -- add_mul_mod_self_left does not take a divisibility proof
-            -- rewrite using that the second summand is a multiple of p
             have hmodd' : (c / p ^ (r + 1)) % p = ((c % m) / p ^ (r + 1)) % p := by
               have ht : (m / p ^ (r + 1)) * (c / m) = p * ((m / p ^ (r + 1) / p) * (c / m)) := by
                 have hmul : m / p ^ (r + 1) = p * ((m / p ^ (r + 1)) / p) :=
@@ -165,11 +161,11 @@ theorem OMA.solution : OMA.R_Erdos396_erdos_396_R2_H2_R3_H2_R4_H2_R41.H2 := by
           simp [hmodm, hdivm]
       have hpow : ((p + 1) / 2) ^ R * ((p + 1) / 2) = ((p + 1) / 2) ^ (R + 1) := by
         rw [Nat.pow_succ, Nat.mul_comm]
-      calc
-        C.card = A.card * B.card := hC
-        _ ≤ ((p + 1) / 2) ^ R * B.card := Nat.mul_le_mul_right _ hA
-        _ = ((p + 1) / 2) ^ R * ((p + 1) / 2) := by rw [hB]
-        _ = ((p + 1) / 2) ^ (R + 1) := hpow
-      -- the goal is C.card ≤ ...
-      simpa [C, m, Nat.pow_succ, Nat.mul_comm] using this
+      have hle : C.card ≤ ((p + 1) / 2) ^ (R + 1) := by
+        calc
+          C.card = A.card * B.card := hC
+          _ ≤ ((p + 1) / 2) ^ R * B.card := Nat.mul_le_mul_right _ hA
+          _ = ((p + 1) / 2) ^ R * ((p + 1) / 2) := by rw [hB]
+          _ = ((p + 1) / 2) ^ (R + 1) := hpow
+      simpa [C, m] using hle
 
