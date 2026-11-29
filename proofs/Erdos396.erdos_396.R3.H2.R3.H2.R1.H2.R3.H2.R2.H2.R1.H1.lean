@@ -11,3 +11,4 @@ theorem OMA.solution : OMA.R_Erdos396_erdos_396_R3_H2_R3_H2_R1_H2_R3_H2_R2_H2_R1
     pow_dvd_pow_of_dvd hdiv (k + 1)
   exact dvd_mul_of_dvd_right hpow t
 
+-- recheck
