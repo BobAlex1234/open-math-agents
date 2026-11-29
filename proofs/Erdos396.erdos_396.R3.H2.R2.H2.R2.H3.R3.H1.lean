@@ -37,15 +37,17 @@ theorem OMA.solution : OMA.R_Erdos396_erdos_396_R3_H2_R2_H2_R2_H3_R3.H1 := by
     intro h0
     have : n = 0 := by omega
     simp [this] at hle
+    omega
   have hmod : n % p ^ j ≤ n := by
     have h := Nat.le_add_right (n % p ^ j) (p ^ j * (n / p ^ j))
     rwa [Nat.mod_add_div] at h
   have hpow : p ^ j ≤ 2 * n := le_trans hle (Nat.mul_le_mul_left 2 hmod)
-  have hjlog : j ≤ Nat.log p (2 * n) := Nat.le_log_of_pow_le hp1 hpow
-  letI : Fact p.Prime := ⟨hp⟩
-  have hlog : Nat.log p (2 * n) < Nat.log p (2 * n) + 1 := Nat.lt_succ_self _
-  have hv := padicValNat_choose' (n := n) (k := n) (b := Nat.log p (2 * n) + 1) hlog
-  have hmem : j ∈ (Finset.Ico 1 (Nat.log p (2 * n) + 1)).filter
+  have hpow' : p ^ j ≤ n + n := by simpa [Nat.two_mul] using hpow
+  have hjlog : j ≤ Nat.log p (n + n) := Nat.le_log_of_pow_le hp1 hpow'
+  let : Fact p.Prime := ⟨hp⟩
+  have hlog : Nat.log p (n + n) < Nat.log p (n + n) + 1 := Nat.lt_succ_self _
+  have hv := padicValNat_choose' (n := n) (k := n) (b := Nat.log p (n + n) + 1) hlog
+  have hmem : j ∈ (Finset.Ico 1 (Nat.log p (n + n) + 1)).filter
       (fun i => p ^ i ≤ n % p ^ i + n % p ^ i) := by
     refine Finset.mem_filter.mpr ⟨Finset.mem_Ico.mpr ⟨hj, by omega⟩, ?_⟩
     rw [← Nat.two_mul]
