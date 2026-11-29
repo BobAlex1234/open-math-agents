@@ -75,3 +75,4 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R2_H2_R1_H1_R2_H2_R2.H1 
     (Nat.prime_two.pow_dvd_iff_le_factorization hord0).mpr (le_of_eq hval.symm)
   rw [← Nat.factorization_def r Nat.prime_two]
   exact dvd_trans hpow hcard
+
