@@ -52,3 +52,4 @@ theorem OMA.solution : OMA.R_Erdos396_erdos_396_R1_H2_R2_H2_R2_H2_R2_H3_R2.H3 :=
       exact Nat.add_le_add_left h2 (p ^ j)
     simpa [hid] using hle
   exact Nat.le_of_add_le_add_right hsum
+-- recheck
