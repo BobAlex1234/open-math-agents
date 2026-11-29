@@ -38,7 +38,7 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R2_H2_R1_H1_R2_H2_R2.H1 
   have hdvd2 : orderOf a ∣ 2 * r := (orderOf_dvd_iff_pow_eq_one).mpr hsq
   have hnotr : ¬ orderOf a ∣ r := by
     intro hd
-    exact hsign ((orderOf_dvd_iff_pow_eq_one).mp hd ▸ hrpow)
+    exact hsign (hrpow.symm.trans ((orderOf_dvd_iff_pow_eq_one).mp hd))
   have hcard : orderOf a ∣ p - 1 := ZMod.orderOf_dvd_card_sub_one ha
   have h2r0 : 2 * r ≠ 0 := mul_ne_zero (by decide) (Nat.ne_of_gt hr)
   have hr0 : r ≠ 0 := Nat.ne_of_gt hr
