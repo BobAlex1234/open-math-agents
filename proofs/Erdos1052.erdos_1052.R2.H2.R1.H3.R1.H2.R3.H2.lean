@@ -17,11 +17,11 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H2_R1_H3_R1_H2_R3.H2 := by
   have hne2 : r ≠ 2 := by omega
   have hnot2 : ¬ r ∣ 2 := by
     intro hd
-    exact hne2 ((Nat.Prime.eq_one_or_self_of_dvd Nat.prime_two hd).resolve_left (Nat.Prime.ne_one hr))
+    exact hne2 ((Nat.Prime.eq_one_or_self_of_dvd Nat.prime_two r hd).resolve_left (Nat.Prime.ne_one hr))
   have hnotpow : ¬ r ∣ 2 ^ (a + 1 - k) := fun hd =>
     hnot2 (Nat.Prime.dvd_of_dvd_pow hr hd)
-  rcases Nat.Prime.dvd_mul hr hright with hpowD | hprod
-  · rcases Nat.Prime.dvd_mul hr hpowD with hpow | hD
+  rcases (Nat.Prime.dvd_mul hr).mp hright with hpowD | hprod
+  · rcases (Nat.Prime.dvd_mul hr).mp hpowD with hpow | hD
     · exact hnotpow hpow
     · exact hnD hD
   · have hpos : ∀ q ∈ T, q ≠ 0 := fun q hq => Nat.Prime.ne_zero (hT q hq).1
@@ -36,7 +36,7 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H2_R1_H3_R1_H2_R3.H2 := by
         simpa [hqr] using hq
       apply Nat.factorization_eq_zero_of_not_dvd
       intro hd
-      exact hqr ((Nat.Prime.eq_one_or_self_of_dvd hqP hd).resolve_left (Nat.Prime.ne_one hr)).symm
+      exact hqr ((Nat.Prime.eq_one_or_self_of_dvd hqP r hd).resolve_left (Nat.Prime.ne_one hr)).symm
     have hprod0 : (∏ q ∈ T, q) ≠ 0 := Finset.prod_ne_zero_iff.mpr hpos
     rw [Nat.factorization_def _ hr, padicValNat.eq_zero_iff] at hzero
     rcases hzero with h | h | h
