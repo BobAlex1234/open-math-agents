@@ -60,7 +60,7 @@ theorem OMA.solution : OMA.R_Erdos101_erdos_101_R3_H2_R3_H2_R2_H2_R4.H1 := by
         fin_cases i
         · simp [f, g]; field_simp [hd]; ring
         · simp [f, g]
-          rw [← mul_div_assoc, div_add_div_same]
+          rw [← mul_div_assoc, ← add_div]
           have hnum :
               b * (w 0 - a * w 1) + (-(b * w 0) + w 1) = w 1 * ((1 : ℝ) - a * b) := by
             ring
