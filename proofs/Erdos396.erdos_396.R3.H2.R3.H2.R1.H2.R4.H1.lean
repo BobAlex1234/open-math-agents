@@ -75,8 +75,11 @@ theorem OMA.solution : OMA.R_Erdos396_erdos_396_R3_H2_R3_H2_R1_H2_R4.H1 := by
       apply padicValNat.eq_zero_of_not_dvd
       intro hd
       exact hne (hunq j hj i hi hd hdiv))
-  · push_neg at hex
+  · push Not at hex
     refine ⟨0, Nat.zero_le k, ?_⟩
     have h0 : 0 ∈ s := Finset.mem_range.mpr (Nat.succ_pos k)
-    rw [Finset.sum_eq_zero (fun j hj => padicValNat.eq_zero_of_not_dvd (hex j hj)), Nat.sub_zero]
-    exact padicValNat.eq_zero_of_not_dvd (hex 0 h0)
+    have hzero : padicValNat p (n - 0) = 0 := padicValNat.eq_zero_of_not_dvd (hex 0 h0)
+    rw [Finset.sum_eq_zero (fun j hj => padicValNat.eq_zero_of_not_dvd (hex j hj))]
+    rw [Nat.sub_zero] at hzero ⊢
+    exact hzero.symm
+
