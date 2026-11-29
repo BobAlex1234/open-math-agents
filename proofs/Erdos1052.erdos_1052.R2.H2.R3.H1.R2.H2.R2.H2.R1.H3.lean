@@ -18,7 +18,7 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H2_R3_H1_R2_H2_R2_H2_R1.H3 
     rw [← this, hEq]
   have hR : (2 * n).factorization 2 = n.factorization 2 + 1 := by
     have hmul := Nat.factorization_mul (by decide : (2 : ℕ) ≠ 0) (Nat.ne_of_gt hn)
-    have : (2 * n).factorization 2 = 2.factorization 2 + n.factorization 2 := by
+    have : (2 * n).factorization 2 = Nat.factorization 2 2 + n.factorization 2 := by
       simpa [Finsupp.add_apply] using congrArg (fun g : ℕ →₀ ℕ => g 2) hmul
     rw [this, Nat.Prime.factorization_self Nat.prime_two]
     omega
@@ -32,7 +32,7 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H2_R3_H1_R2_H2_R2_H2_R1.H3 
       have hne0 : p % 2 ≠ 0 := by
         intro z
         have hd : 2 ∣ p := (Nat.dvd_iff_mod_eq_zero).mpr z
-        exact hne ((Nat.Prime.eq_one_or_self_of_dvd hpr 2 hd).resolve_left (by decide))
+        exact hne (Eq.symm ((Nat.Prime.eq_one_or_self_of_dvd hpr hd).resolve_left (by decide)))
       omega
     have hpow : (p ^ n.factorization p) % 2 = 1 := by
       have : ∀ k, (p ^ k) % 2 = 1 := by
