@@ -11,7 +11,7 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R2_H2_R1.H1 
   have hmod : p % 2 = 1 := by
     have hnd : ¬ 2 ∣ p := by
       intro hd
-      have : p = 2 := Eq.symm ((Nat.Prime.eq_one_or_self_of_dvd hp hd).resolve_left (by decide))
+      have : p = 2 := Eq.symm ((Nat.Prime.eq_one_or_self_of_dvd hp 2 hd).resolve_left (by decide))
       omega
     have : p % 2 ≠ 0 := by simpa [Nat.dvd_iff_mod_eq_zero] using hnd
     have : p % 2 < 2 := Nat.mod_lt _ (by decide)
@@ -51,4 +51,3 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R2_H2_R1.H1 
       rw [h4] at h
       omega
     rw [hfac, Nat.factorization_eq_zero_of_not_dvd hnot]
-    rfl
