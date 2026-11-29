@@ -8,11 +8,11 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R2_H2_R1.H2 
   intro p hp h5
   have hnot2 : ¬ 2 ∣ p := by
     intro hd
-    have : p = 2 := Eq.symm ((Nat.Prime.eq_one_or_self_of_dvd hp hd).resolve_left (by decide))
+    have : p = 2 := Eq.symm ((Nat.Prime.eq_one_or_self_of_dvd hp 2 hd).resolve_left (by decide))
     omega
   have hnot3 : ¬ 3 ∣ p := by
     intro hd
-    have : p = 3 := Eq.symm ((Nat.Prime.eq_one_or_self_of_dvd hp hd).resolve_left (by decide))
+    have : p = 3 := Eq.symm ((Nat.Prime.eq_one_or_self_of_dvd hp 3 hd).resolve_left (by decide))
     omega
   have key : ∀ m, m < 12 → p % 12 = m →
       (m = 1 ∨ m = 5 ∨ m = 7 ∨ m = 11) ∧
