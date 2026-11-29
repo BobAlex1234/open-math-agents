@@ -33,5 +33,5 @@ theorem OMA.solution : OMA.R_Erdos396_erdos_396_R3_H2_R2_H2_R1_H2_R4.H1 := by
   rw [Finset.card_filter]
   refine Finset.sum_congr rfl ?_
   intro j _hj
-  simpa using gap p n j hp.pos
+  simpa using (gap p n j hp.pos).symm
 
