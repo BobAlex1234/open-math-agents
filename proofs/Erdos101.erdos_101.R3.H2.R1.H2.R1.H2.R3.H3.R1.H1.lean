@@ -20,15 +20,23 @@ theorem OMA.solution : OMA.R_Erdos101_erdos_101_R3_H2_R1_H2_R1_H2_R3_H3_R1.H1 :=
     intro L1 hL1 L2 hL2 p q hpq hp1 hq1 hp2 hq2
     obtain ⟨⟨a, -, b, -, -, hEq1⟩, -⟩ := hD L1 hL1
     obtain ⟨⟨c, -, d, -, -, hEq2⟩, -⟩ := hD L2 hL2
-    have hpL1 : p ∈ line[ℝ, a, b] := by simpa [pts, hEq1] using hp1
-    have hqL1 : q ∈ line[ℝ, a, b] := by simpa [pts, hEq1] using hq1
-    have hpL2 : p ∈ line[ℝ, c, d] := by simpa [pts, hEq2] using hp2
-    have hqL2 : q ∈ line[ℝ, c, d] := by simpa [pts, hEq2] using hq2
-    have hL1eq : L1 = line[ℝ, p, q] := by
-      rw [hEq1, (affineSpan_pair_eq_of_mem_of_mem_of_ne hpL1 hqL1 hpq).symm]
-    have hL2eq : L2 = line[ℝ, p, q] := by
-      rw [hEq2, (affineSpan_pair_eq_of_mem_of_mem_of_ne hpL2 hqL2 hpq).symm]
-    rw [hL1eq, hL2eq]
+    have hpL1 : p ∈ line[ℝ, a, b] := by
+      rw [hEq1]
+      exact (Finset.mem_filter.mp hp1).2
+    have hqL1 : q ∈ line[ℝ, a, b] := by
+      rw [hEq1]
+      exact (Finset.mem_filter.mp hq1).2
+    have hpL2 : p ∈ line[ℝ, c, d] := by
+      rw [hEq2]
+      exact (Finset.mem_filter.mp hp2).2
+    have hqL2 : q ∈ line[ℝ, c, d] := by
+      rw [hEq2]
+      exact (Finset.mem_filter.mp hq2).2
+    have hline : line[ℝ, p, q] = line[ℝ, a, b] :=
+      affineSpan_pair_eq_of_mem_of_mem_of_ne hpL1 hqL1 hpq
+    have hline2 : line[ℝ, p, q] = line[ℝ, c, d] :=
+      affineSpan_pair_eq_of_mem_of_mem_of_ne hpL2 hqL2 hpq
+    rw [hEq1.symm, hEq2.symm, ← hline, ← hline2]
   have hpw : (D : Set (AffineSubspace ℝ ℝ²)).PairwiseDisjoint (fun L => (pts L).offDiag) := by
     intro L1 hL1 L2 hL2 hne
     refine Finset.disjoint_left.mpr ?_
@@ -41,8 +49,7 @@ theorem OMA.solution : OMA.R_Erdos101_erdos_101_R3_H2_R1_H2_R1_H2_R3_H3_R1.H1 :=
     have h12 : ∀ L ∈ D, (pts L).offDiag.card = 12 := by
       intro L hL
       rw [Finset.offDiag_card, h4 L hL]
-      decide
-    rw [Finset.sum_congr rfl h12, Finset.sum_const, Nat.smul_eq_mul, Nat.mul_comm]
+    rw [Finset.sum_congr rfl h12, Finset.sum_const, nsmul_eq_mul, Nat.mul_comm]
   have hcard : (D.biUnion fun L => (pts L).offDiag).card = ∑ L ∈ D, (pts L).offDiag.card :=
     Finset.card_biUnion hpw
   have hsub : D.biUnion (fun L => (pts L).offDiag) ⊆ S.offDiag := by
