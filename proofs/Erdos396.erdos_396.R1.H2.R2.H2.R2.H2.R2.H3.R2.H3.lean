@@ -13,14 +13,28 @@ theorem OMA.solution : OMA.R_Erdos396_erdos_396_R1_H2_R2_H2_R2_H2_R2_H3_R2.H3 :=
   have hdj : p ^ j ∣ n + 1 := dvd_trans (Nat.pow_dvd_pow p hjL) hdiv
   obtain ⟨t, ht⟩ := hdj
   have htpos : 0 < t := by
-    have : 0 < n + 1 := Nat.succ_pos n
-    rw [ht] at this
-    exact Nat.pos_of_mul_pos_right this
+    have hpos : 0 < p ^ j * t := by
+      have : 0 < n + 1 := Nat.succ_pos n
+      rwa [ht] at this
+    exact Nat.pos_of_mul_pos_left hpos (Nat.zero_le (p ^ j))
+  have ht1 : (t - 1) + 1 = t := by omega
+  have h2 : p ^ j * t = p ^ j * (t - 1) + p ^ j := by
+    calc
+      p ^ j * t = p ^ j * ((t - 1) + 1) := by
+        nth_rewrite 1 [← ht1]
+        rfl
+      _ = p ^ j * (t - 1) + p ^ j * 1 := Nat.mul_add _ _ _
+      _ = p ^ j * (t - 1) + p ^ j := by rw [Nat.mul_one]
+  have h3 : p ^ j = (p ^ j - 1) + 1 := by omega
   have hnEq : n = (p ^ j - 1) + p ^ j * (t - 1) := by
-    have h2 : p ^ j * t = p ^ j * (t - 1) + p ^ j := by
-      have : t = t - 1 + 1 := by omega
-      rw [this, Nat.mul_add, Nat.mul_one]
-    have h3 : p ^ j = p ^ j - 1 + 1 := by omega
+    have hsum : n + 1 = (p ^ j - 1) + 1 + p ^ j * (t - 1) := by
+      calc
+        n + 1 = p ^ j * t := ht
+        _ = p ^ j * (t - 1) + p ^ j := h2
+        _ = p ^ j * (t - 1) + ((p ^ j - 1) + 1) := by
+          nth_rewrite 2 [h3]
+          rfl
+        _ = (p ^ j - 1) + 1 + p ^ j * (t - 1) := by omega
     omega
   have hlt : p ^ j - 1 < p ^ j := by omega
   have hmod : n % p ^ j = p ^ j - 1 := by
