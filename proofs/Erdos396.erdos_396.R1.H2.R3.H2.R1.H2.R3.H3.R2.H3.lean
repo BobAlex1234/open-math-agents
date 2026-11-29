@@ -16,7 +16,7 @@ theorem OMA.solution : OMA.R_Erdos396_erdos_396_R1_H2_R3_H2_R1_H2_R3_H3_R2.H3 :=
     have hpos : 0 < p ^ j * t := by
       have : 0 < n + 1 := Nat.succ_pos n
       rwa [ht] at this
-    exact Nat.pos_of_mul_pos_left hpos (Nat.zero_le (p ^ j))
+    exact Nat.pos_of_mul_pos_left hpos
   have ht1 : (t - 1) + 1 = t := by omega
   have h2 : p ^ j * t = p ^ j * (t - 1) + p ^ j := by
     calc
