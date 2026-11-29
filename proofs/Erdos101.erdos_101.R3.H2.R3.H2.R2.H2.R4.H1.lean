@@ -54,18 +54,18 @@ theorem OMA.solution : OMA.R_Erdos101_erdos_101_R3_H2_R3_H2_R2_H2_R4.H1 := by
               -(b * (v 0 + a * v 1)) + (b * v 0 + v 1) = v 1 * ((1 : ℝ) - a * b) := by
             ring
           rw [hnum]
-          exact mul_div_cancel₀ _ hd
+          exact mul_div_cancel_right₀ (v 1) hd
       right_inv := fun w => by
         ext i
         fin_cases i
         · simp [f, g]; field_simp [hd]; ring
         · simp [f, g]
-          rw [mul_div_assoc, div_add_div_same]
+          rw [← mul_div_assoc, div_add_div_same]
           have hnum :
               b * (w 0 - a * w 1) + (-(b * w 0) + w 1) = w 1 * ((1 : ℝ) - a * b) := by
             ring
           rw [hnum]
-          exact mul_div_cancel₀ _ hd }
+          exact mul_div_cancel_right₀ (w 1) hd }
   refine ⟨e, ?_⟩
   intro p hp q hq hpq
   have hcoe (v : ℝ²) : e v = f v := rfl
