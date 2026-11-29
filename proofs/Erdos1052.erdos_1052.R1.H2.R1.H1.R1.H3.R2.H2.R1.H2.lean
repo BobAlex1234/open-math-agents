@@ -8,11 +8,11 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R2_H2_R1.H2 
   intro p hp h5
   have hnot2 : ¬ 2 ∣ p := by
     intro hd
-    have : p = 2 := (Nat.Prime.eq_one_or_self_of_dvd hp 2 hd).resolve_left (by decide)
+    have : p = 2 := Eq.symm ((Nat.Prime.eq_one_or_self_of_dvd hp hd).resolve_left (by decide))
     omega
   have hnot3 : ¬ 3 ∣ p := by
     intro hd
-    have : p = 3 := (Nat.Prime.eq_one_or_self_of_dvd hp 3 hd).resolve_left (by decide)
+    have : p = 3 := Eq.symm ((Nat.Prime.eq_one_or_self_of_dvd hp hd).resolve_left (by decide))
     omega
   have key : ∀ m, m < 12 → p % 12 = m →
       (m = 1 ∨ m = 5 ∨ m = 7 ∨ m = 11) ∧
@@ -77,19 +77,27 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R2_H2_R1.H2 
         omega
       exact absurd this hnot3
     | 1 =>
-      exact ⟨Or.inl rfl, fun h => by rcases h with h | h <;> cases h, fun h => by rcases h with h | h <;> cases h⟩
+      refine ⟨Or.inl rfl, ?_, ?_⟩
+      · intro h
+        rcases h with h | h <;> omega
+      · intro h
+        rcases h with h | h <;> omega
     | 5 =>
-      refine ⟨Or.inr (Or.inl rfl), fun h => by rcases h with h | h <;> cases h, ?_⟩
-      intro _
-      have h := Nat.div_add_mod p 12
-      rw [heq] at h
-      exact ⟨2 * (p / 12) + 1, by omega⟩
+      refine ⟨Or.inr (Or.inl rfl), ?_, ?_⟩
+      · intro h
+        rcases h with h | h <;> omega
+      · intro _
+        have h := Nat.div_add_mod p 12
+        rw [heq] at h
+        exact ⟨2 * (p / 12) + 1, by omega⟩
     | 7 =>
-      refine ⟨Or.inr (Or.inr (Or.inl rfl)), ?_, fun h => by rcases h with h | h <;> cases h⟩
-      intro _
-      have h := Nat.div_add_mod p 12
-      rw [heq] at h
-      exact ⟨3 * (p / 12) + 2, by omega⟩
+      refine ⟨Or.inr (Or.inr (Or.inl rfl)), ?_, ?_⟩
+      · intro _
+        have h := Nat.div_add_mod p 12
+        rw [heq] at h
+        exact ⟨3 * (p / 12) + 2, by omega⟩
+      · intro h
+        rcases h with h | h <;> omega
     | 11 =>
       refine ⟨Or.inr (Or.inr (Or.inr rfl)), ?_, ?_⟩
       · intro _
