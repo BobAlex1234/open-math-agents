@@ -35,8 +35,8 @@ theorem OMA.solution : OMA.R_Erdos101_erdos_101_R3_H2_R3_H2_R2_H2_R4.H1 := by
         _ = a⁻¹ := by rw [hmul, mul_one]
     have hmem : b ∈ badB := by
       rw [show badB = insert (a⁻¹) badB0 from if_neg ha0]
-      exact mem_insert_self (a⁻¹) badB0
-    exact hb (hb' ▸ hmem)
+      exact hb' ▸ mem_insert_self (a⁻¹) badB0
+    exact hb hmem
   let f : ℝ² → ℝ² := fun v => !₂[v 0 + a * v 1, b * v 0 + v 1]
   let g : ℝ² → ℝ² := fun w =>
     !₂[(w 0 - a * w 1) / (1 - a * b), (-(b * w 0) + w 1) / (1 - a * b)]
@@ -45,8 +45,22 @@ theorem OMA.solution : OMA.R_Erdos101_erdos_101_R3_H2_R3_H2_R2_H2_R4.H1 := by
       invFun := g
       map_add' := fun x y => by ext i; fin_cases i <;> simp [f] <;> ring
       map_smul' := fun r x => by ext i; fin_cases i <;> simp [f] <;> ring
-      left_inv := fun v => by ext i; fin_cases i <;> simp [f, g] <;> field_simp [hd] <;> ring
-      right_inv := fun w => by ext i; fin_cases i <;> simp [f, g] <;> field_simp [hd] <;> ring }
+      left_inv := fun v => by
+        ext i
+        fin_cases i
+        · simp [f, g]; field_simp [hd]; ring
+        · simp [f, g]
+          rw [show (1 : ℝ) - b * a = 1 - a * b by ring]
+          field_simp [hd]
+          ring
+      right_inv := fun w => by
+        ext i
+        fin_cases i
+        · simp [f, g]; field_simp [hd]; ring
+        · simp [f, g]
+          rw [show (1 : ℝ) - b * a = 1 - a * b by ring]
+          field_simp [hd]
+          ring }
   refine ⟨e, ?_⟩
   intro p hp q hq hpq
   have hcoe (v : ℝ²) : e v = f v := rfl
