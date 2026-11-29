@@ -19,7 +19,7 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H2_R2_H1_R3_H1_R3.H1 := by
     rw [this]
     decide
   have hvb : b.factorization 2 = a := by
-    have hmul := Nat.factorization_mul (by omega : 2 ^ a ≠ 0) hc0
+    have hmul := Nat.factorization_mul (Nat.pow_ne_zero _ (by decide : (2 : ℕ) ≠ 0)) hc0
     have happ : (2 ^ a * c).factorization 2 = (2 ^ a).factorization 2 + c.factorization 2 := by
       simpa [Finsupp.add_apply] using congrArg (fun f : ℕ →₀ ℕ => f 2) hmul
     have h2 : (2 ^ a).factorization 2 = a := by
@@ -29,12 +29,13 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H2_R2_H1_R3_H1_R3.H1 := by
     rw [hb, happ, h2, hc2, Nat.add_zero]
   have hb0 : b ≠ 0 := by
     rw [hb]
-    omega
+    exact Nat.mul_ne_zero (Nat.pow_ne_zero _ (by decide : (2 : ℕ) ≠ 0)) hc0
   have hv2b : (2 * b).factorization 2 = a + 1 := by
     have hmul := Nat.factorization_mul (by decide : (2 : ℕ) ≠ 0) hb0
     have happ : (2 * b).factorization 2 = Nat.factorization 2 2 + b.factorization 2 := by
       simpa [Finsupp.add_apply] using congrArg (fun f : ℕ →₀ ℕ => f 2) hmul
     rw [happ, Nat.Prime.factorization_self Nat.prime_two, hvb]
+    exact Nat.add_comm _ _
   have hSne : ∀ p ∈ S, p ≠ 0 := by
     intro p hp
     exact Nat.Prime.ne_zero (hP p hp).1
@@ -48,7 +49,7 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H2_R2_H1_R3_H1_R3.H1 := by
       omega
     apply Nat.factorization_eq_zero_of_not_dvd
     intro hd
-    exact hne2 (Eq.symm ((Nat.Prime.eq_one_or_self_of_dvd hpr hd).resolve_left (by decide)))
+    exact hne2 (Eq.symm ((Nat.Prime.eq_one_or_self_of_dvd hpr 2 hd).resolve_left (by decide)))
   have hR0 : 2 * b ≠ 0 := by omega
   have hR1 : ∏ p ∈ S, p ≠ 0 := Finset.prod_ne_zero_iff.mpr hSne
   have hR : ((2 * b) * ∏ p ∈ S, p).factorization 2 = a + 1 := by
@@ -77,8 +78,7 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H2_R2_H1_R3_H1_R3.H1 := by
     have hsame : (u * ∏ p ∈ S, (1 + p)).factorization 2 =
         ((2 * b) * ∏ p ∈ S, p).factorization 2 := by
       rw [hEq]
-    rw [← hL, hsame, hR]
-    omega
+    rw [Nat.add_comm, ← hL, hsame, hR]
   have hge : ∀ p ∈ S, 1 ≤ (1 + p).factorization 2 := by
     intro p hp
     have hpr := (hP p hp).1
@@ -90,7 +90,7 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H2_R2_H1_R3_H1_R3.H1 := by
       have hne0 : p % 2 ≠ 0 := by
         intro z
         have hd : 2 ∣ p := (Nat.dvd_iff_mod_eq_zero).mpr z
-        exact hne2 (Eq.symm ((Nat.Prime.eq_one_or_self_of_dvd hpr hd).resolve_left (by decide)))
+        exact hne2 (Eq.symm ((Nat.Prime.eq_one_or_self_of_dvd hpr 2 hd).resolve_left (by decide)))
       omega
     have hdvd : 2 ∣ 1 + p := by
       have h := Nat.div_add_mod p 2
