@@ -17,3 +17,4 @@ theorem OMA.solution : OMA.R_Erdos396_erdos_396_R2_H2_R2_H2_R2_H2_R1_H2_R2_H2_R2
         exact Nat.add_comm _ _
   rw [hk, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hip]
 
+-- recheck
