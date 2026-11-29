@@ -50,7 +50,6 @@ theorem OMA.solution : OMA.R_Erdos101_erdos_101_R3_H2_R3_H2_R2_H2_R4.H1 := by
         fin_cases i
         · simp [f, g]; field_simp [hd]; ring
         · simp [f, g]
-          rw [show (1 : ℝ) - b * a = 1 - a * b by ring]
           field_simp [hd]
           ring
       right_inv := fun w => by
@@ -58,7 +57,6 @@ theorem OMA.solution : OMA.R_Erdos101_erdos_101_R3_H2_R3_H2_R2_H2_R4.H1 := by
         fin_cases i
         · simp [f, g]; field_simp [hd]; ring
         · simp [f, g]
-          rw [show (1 : ℝ) - b * a = 1 - a * b by ring]
           field_simp [hd]
           ring }
   refine ⟨e, ?_⟩
