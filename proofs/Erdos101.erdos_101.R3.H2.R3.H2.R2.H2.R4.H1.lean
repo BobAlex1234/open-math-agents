@@ -50,19 +50,22 @@ theorem OMA.solution : OMA.R_Erdos101_erdos_101_R3_H2_R3_H2_R2_H2_R4.H1 := by
         fin_cases i
         · simp [f, g]; field_simp [hd]; ring
         · simp [f, g]
-          field_simp [hd]
-          rw [show (1 : ℝ) - b * a = 1 - a * b by ring]
-          field_simp [hd]
-          ring
+          have hnum :
+              -(b * (v 0 + a * v 1)) + (b * v 0 + v 1) = v 1 * ((1 : ℝ) - a * b) := by
+            ring
+          rw [hnum]
+          exact mul_div_cancel₀ _ hd
       right_inv := fun w => by
         ext i
         fin_cases i
         · simp [f, g]; field_simp [hd]; ring
         · simp [f, g]
-          field_simp [hd]
-          rw [show (1 : ℝ) - b * a = 1 - a * b by ring]
-          field_simp [hd]
-          ring }
+          rw [mul_div_assoc, div_add_div_same]
+          have hnum :
+              b * (w 0 - a * w 1) + (-(b * w 0) + w 1) = w 1 * ((1 : ℝ) - a * b) := by
+            ring
+          rw [hnum]
+          exact mul_div_cancel₀ _ hd }
   refine ⟨e, ?_⟩
   intro p hp q hq hpq
   have hcoe (v : ℝ²) : e v = f v := rfl
