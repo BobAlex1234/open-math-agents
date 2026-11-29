@@ -98,3 +98,5 @@ theorem OMA.solution : OMA.R_Erdos101_erdos_101_R3_H2_R3_H2_R2_H2_R4.H1 := by
       · simpa [badB, ha0] using hb0
       · rw [show badB = insert (a⁻¹) badB0 from if_neg ha0]
         exact mem_insert_of_mem (a⁻¹) hb0
+
+-- recheck
