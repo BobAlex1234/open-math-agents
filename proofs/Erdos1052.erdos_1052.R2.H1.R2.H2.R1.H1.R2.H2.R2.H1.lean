@@ -7,7 +7,12 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R2_H2_R1_H1_R2_H2_R2.H1 
   let a : ZMod p := q
   have hsign : (-1 : ZMod p) ≠ 1 := by
     intro h
-    have h2 : (2 : ZMod p) = 0 := by simpa using congrArg (fun x : ZMod p => x + 1) h
+    have h0 : (0 : ZMod p) = (1 : ZMod p) + 1 := by
+      simpa using congrArg (fun x : ZMod p => x + 1) h
+    have htwo : (2 : ZMod p) = (1 : ZMod p) + 1 := by
+      simpa [Nat.cast_add, Nat.cast_one] using
+        congrArg (fun n : ℕ => (n : ZMod p)) (show (2 : ℕ) = 1 + 1 by decide)
+    have h2 : (2 : ZMod p) = 0 := htwo.trans h0.symm
     have hdvd : p ∣ 2 := (ZMod.natCast_eq_zero_iff 2 p).mp (by simpa using h2)
     exact hne ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp hdvd)
   have hr : 0 < r := by
@@ -65,6 +70,6 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R2_H2_R1_H1_R2_H2_R2.H1 
     exact hnotr ((Nat.factorization_prime_le_iff_dvd hord0 hr0).mp hall)
   have hval : (orderOf a).factorization 2 = r.factorization 2 + 1 := by omega
   have hpow : 2 ^ (r.factorization 2 + 1) ∣ orderOf a :=
-    (Nat.prime_two.pow_dvd_iff_le_factorization hord0).mpr (le_of_eq hval)
+    (Nat.prime_two.pow_dvd_iff_le_factorization hord0).mpr (le_of_eq hval.symm)
   rw [← Nat.factorization_def r Nat.prime_two]
   exact dvd_trans hpow hcard
