@@ -33,3 +33,4 @@ theorem OMA.solution : OMA.R_Erdos142_erdos_142_variants_lower_R2_H1_R3_H2_R3_H2
     _ ≤ x * (m : ℝ) * (4 * Real.log (m : ℝ) ^ 2) :=
       mul_le_mul_of_nonneg_left hsq' (by positivity)
     _ = (m : ℝ) * Real.log (m : ℝ) ^ 2 * (4 * x) := by ring
+
