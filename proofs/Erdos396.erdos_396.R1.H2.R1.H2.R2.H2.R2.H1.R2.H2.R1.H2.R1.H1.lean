@@ -25,3 +25,4 @@ theorem OMA.solution : OMA.R_Erdos396_erdos_396_R1_H2_R1_H2_R2_H2_R2_H1_R2_H2_R1
     exact Finset.card_pos.mpr ⟨j, hmem⟩
   rw [Nat.centralBinom_eq_two_mul_choose]
   exact padicValNat.dvd_of_one_le_padicValNat (by omega)
+
