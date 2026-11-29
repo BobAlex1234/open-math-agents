@@ -9,7 +9,9 @@ theorem OMA.solution : OMA.R_Erdos396_erdos_396_R2_H2_R2_H2_R2_H2_R1_H2_R2_H2_R2
   have hk : n = i + p * ((n - i) / p) := by
     calc
       n = (n - i) + i := (Nat.sub_add_cancel hin).symm
-      _ = (n - i) / p * p + i := by rw [← Nat.div_mul_cancel hdiv]
+      _ = (n - i) / p * p + i := by
+        have hcancel : (n - i) / p * p = n - i := Nat.div_mul_cancel hdiv
+        rw [hcancel]
       _ = i + p * ((n - i) / p) := by
         rw [Nat.mul_comm ((n - i) / p) p]
         exact Nat.add_comm _ _
